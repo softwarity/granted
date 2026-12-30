@@ -1,6 +1,6 @@
 [package]
 name = "granted"
-version = "5.12.0"
+version = "5.13.0"
 edition = "2024"
 rust-version = "1.88"
 description = "Decide, route by route, who may call your axum service: roles, ownership, tenant and claims, from gateway headers or a verified JWT."

@@ -2,6 +2,10 @@
 
 ## NEXT RELEASE
 
+---
+
+## 5.13.0
+
 ### New features
 
 - **Rust: the `granted` crate, for axum.** `granted.require(or([has_role("ADMIN"), is_user(Param, "id")]))` on a route, and the `Caller` as an argument of its handler. The same behaviour as the NestJS, Quarkus and Go implementations: identity from a gateway's headers or a verified JWT (PEM key, JWK Set, several OpenID Providers, Kubernetes service accounts), role hierarchy, typed claims, readiness, and the rule of each route for the OpenAPI document. Rust 1.88, axum 0.8.
