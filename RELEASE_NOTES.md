@@ -2,6 +2,10 @@
 
 ## NEXT RELEASE
 
+---
+
+## 5.12.0
+
 ### New features
 
 - **`@softwarity/granted-css`: show or hide elements by the user's roles, in pure CSS.** A Sass mixin, for any framework or none: the application puts the user's roles on `<body>` as classes, and elements say who sees them — `any-role="A B"` (or), `all-roles="A B"` (and), `no-role="A B"` (not), and `granted-to="can-publish"` for a rule written once in Sass with `any-of`, `all-of`, `none-of`, `has-role` and `is-authenticated`. An optional superuser role sees everything. It only ever hides: an element that shows keeps its own `display`. A rule using a role missing from the list fails the compilation. Display only — the service is what refuses.
