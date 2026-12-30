@@ -1,5 +1,12 @@
 @use '@angular/material' as mat;
 @use 'styles/prism-catppuccin-mocha';
+@use '../../packages/css' as granted;
+
+// The live demo of the CSS page.
+@include granted.roles(
+  (ADMIN, EDITOR, FR, SUSPENDED),
+  $rules: (can-publish: granted.any-of(ADMIN, granted.all-of(EDITOR, FR)))
+);
 
 // Material 3 Theme — violet palette to match Softwarity look
 html {

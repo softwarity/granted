@@ -25,9 +25,24 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
+      - run: npm run lint --workspace @softwarity/nestjs-granted
+      - run: npm test --workspace @softwarity/nestjs-granted
+      - run: npm run build --workspace @softwarity/nestjs-granted
+
+  css:
+    name: CSS
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      # The rules are checked in a real browser: jsdom doesn't apply them.
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm test --workspace @softwarity/granted-css
 
   quarkus:
     name: Quarkus

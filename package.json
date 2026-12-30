@@ -10,6 +10,7 @@
     "url": "git+https://github.com/softwarity/granted.git"
   },
   "workspaces": [
+    "packages/css",
     "packages/nestjs"
   ],
   "scripts": {

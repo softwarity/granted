@@ -113,6 +113,13 @@ func list(w http.ResponseWriter, r *http.Request) &#123;
       Every implementation carries the same version: they implement the same behaviour, so two services on the
       same number — whatever their language — read the caller and decide the same way.
     </div>
+
+    <h3>On the page</h3>
+    <p>
+      <a routerLink="/css"><code>&#64;softwarity/granted-css</code></a> hides what the user's roles don't allow, with
+      the same vocabulary, in pure CSS: <code>&lt;button any-role="ADMIN EDITOR"&gt;</code>. It protects nothing: it
+      spares the user a button that would answer <code>403</code>.
+    </p>
   `,
 })
 export class OverviewComponent {}

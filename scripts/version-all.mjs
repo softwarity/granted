@@ -21,7 +21,7 @@ if (!/^\d+\.\d+\.\d+(-[\w.]+)?$/.test(version ?? '')) {
   process.exit(1);
 }
 
-for (const dir of ['packages/nestjs'].filter((path) => existsSync(join(path, 'package.json')))) {
+for (const dir of ['packages/css', 'packages/nestjs'].filter((path) => existsSync(join(path, 'package.json')))) {
   const path = join(dir, 'package.json');
   const manifest = JSON.parse(readFileSync(path, 'utf8'));
   manifest.version = version;

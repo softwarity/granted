@@ -38,6 +38,17 @@ Roles decide *which actions* a caller may take; claims scope *which data*. Each 
 
 Every package carries one version: they implement the same behaviour, so a service in one language and a service in another, on the same number, decide the same way.
 
+### On the page
+
+[`@softwarity/granted-css`](./packages/css) hides what the user's roles don't allow, with the same vocabulary, in pure CSS:
+
+```html
+<button any-role="ADMIN EDITOR">Edit</button>
+<button granted-to="can-publish">Publish</button>
+```
+
+It protects nothing: it spares the user a button that would answer `403`. The service is what refuses.
+
 📚 **Documentation:** [softwarity.github.io/granted](https://softwarity.github.io/granted/)
 
 ## Contributing

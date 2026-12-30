@@ -14,4 +14,5 @@ if [ -f quarkus/pom.xml ]; then
   (cd quarkus && ./mvnw -B -Prelease -DskipTests deploy)
 fi
 
+npm publish --workspace @softwarity/granted-css
 npm publish --workspace @softwarity/nestjs-granted

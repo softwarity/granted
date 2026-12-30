@@ -88,6 +88,8 @@ jobs:
           node scripts/version-all.mjs "$NEXT"
           npm install --package-lock-only --ignore-scripts
 
+      # granted-css is tested in a real browser.
+      - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run lint
       - run: npm test
       - run: npm run build

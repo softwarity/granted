@@ -39,6 +39,10 @@ export const routes: Routes = [
     path: 'go',
     loadComponent: () => import('./pages/go.component').then((m) => m.GoComponent),
   },
+  {
+    path: 'css',
+    loadComponent: () => import('./pages/css.component').then((m) => m.CssComponent),
+  },
   // The NestJS pages, from before the site covered several implementations.
   { path: 'securing-endpoints', redirectTo: 'nestjs/securing-endpoints' },
   { path: 'parameter-decorators', redirectTo: 'nestjs/parameter-decorators' },

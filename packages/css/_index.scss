@@ -1,0 +1,166 @@
+// granted-css: show or hide elements by the roles <body> carries as classes.
+// Display only: it protects nothing, the service behind must refuse.
+//
+//   @use '@softwarity/granted-css' as granted;
+//   @include granted.roles((ADMIN, EDITOR, FR), $rules: (
+//     can-publish: granted.any-of(ADMIN, granted.all-of(EDITOR, FR)),
+//   ));
+//
+// Every rule only HIDES: an element that shows is never touched, so it keeps its
+// own `display`. Rules therefore add up: with several attributes on one element,
+// all must let it through.
+
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:meta';
+@use 'sass:string';
+
+// The class is-authenticated() looks for on <body>.
+$-authenticated: 'authenticated';
+
+// --- Rules -------------------------------------------------------------------
+//
+// A rule is compiled to a compound selector the <body> must match: `.A` for a
+// role, `:is(a, b)` for or, `ab` for and, `:not(a, b)` for not. Each starts with
+// `.` or `:`, so they concatenate and nest freely.
+
+/// Passes when the user has the role. A bare role name says the same.
+@function has-role($role) {
+  @return (granted-selector: '.' + -escape($role), granted-roles: ($role,));
+}
+
+/// Passes when <body> has the class `authenticated`.
+@function is-authenticated() {
+  @return (granted-selector: '.' + $-authenticated, granted-roles: ());
+}
+
+/// `and`: passes when every rule passes. (`and`, `or` and `not` are reserved in Sass.)
+@function all-of($rules...) {
+  @return -combine('all-of', $rules, '', '', '');
+}
+
+/// `or`: passes when at least one rule passes.
+@function any-of($rules...) {
+  @return -combine('any-of', $rules, ':is(', ', ', ')');
+}
+
+/// `not`: passes when no rule passes.
+@function none-of($rules...) {
+  @return -combine('none-of', $rules, ':not(', ', ', ')');
+}
+
+@function -combine($name, $rules, $open, $separator, $close) {
+  @if list.length($rules) == 0 {
+    @error 'granted-css: #{$name}() needs at least one role or rule.';
+  }
+  $selector: '';
+  $roles: ();
+  @each $rule in $rules {
+    $rule: -rule($rule);
+    @if $selector != '' {
+      $selector: $selector + $separator;
+    }
+    $selector: $selector + map.get($rule, granted-selector);
+    $roles: list.join($roles, map.get($rule, granted-roles), $separator: comma);
+  }
+  @return (granted-selector: $open + $selector + $close, granted-roles: $roles);
+}
+
+// A rule as given: already compiled, or a bare role name.
+@function -rule($rule) {
+  @if meta.type-of($rule) == 'map' and map.has-key($rule, granted-selector) {
+    @return $rule;
+  }
+  @return has-role($rule);
+}
+
+// A role as a CSS identifier: `stations:write` is the class `.stations\:write`.
+@function -escape($role) {
+  @if meta.type-of($role) != 'string' {
+    @error 'granted-css: a role is a string, got #{meta.inspect($role)} (#{meta.type-of($role)}). Quote it if it reads as something else, a colour name for example.';
+  }
+  @if $role == '' or string.index($role, ' ') {
+    @error 'granted-css: "#{$role}" cannot be a role: <body> carries it as a class, which is not empty and has no space.';
+  }
+  $special: '!"#$%&\'()*+,./:;<=>?@[\\]^`{|}~';
+  $escaped: '';
+  @for $i from 1 through string.length($role) {
+    $char: string.slice($role, $i, $i);
+    @if string.index($special, $char) {
+      $char: '\\' + $char;
+    } @else if string.index('0123456789', $char) and ($i == 1 or ($i == 2 and string.slice($role, 1, 1) == '-')) {
+      $char: '\\3' + $char + ' ';
+    }
+    $escaped: $escaped + $char;
+  }
+  @return $escaped;
+}
+
+// --- Output ------------------------------------------------------------------
+
+/// Hides the elements the user's roles don't let through:
+///   any-role="A B"   shows with A or B
+///   all-roles="A B"  shows with A and B
+///   no-role="A B"    shows with neither A nor B
+///   granted-to="x"   shows when the rule x of $rules passes
+/// HTML lower-cases attribute names: anyRole, allRoles, noRole, grantedTo work too.
+///
+/// @param {List} $known-roles - every role used in an attribute or a rule.
+/// @param {String} $superuser-role [null] - a role that sees everything,
+///   whatever the attributes say.
+/// @param {Bool} $apply [true] - false emits nothing: everything shows.
+/// @param {Map} $rules [()] - name: rule, for granted-to.
+@mixin roles($known-roles, $superuser-role: null, $apply: true, $rules: ()) {
+  // Compiled even when not applied, so a mistake in a rule is always reported.
+  $compiled: ();
+  @each $name, $rule in $rules {
+    $rule: -rule($rule);
+    @each $role in map.get($rule, granted-roles) {
+      @if not list.index($known-roles, $role) and $role != $superuser-role {
+        @error 'granted-css: the rule "#{$name}" uses the role "#{$role}", missing from $known-roles.';
+      }
+    }
+    $compiled: map.set($compiled, $name, map.get($rule, granted-selector));
+  }
+
+  @if $apply {
+    $super: '';
+    $not-super: '';
+    @if $superuser-role {
+      $super: ':not(body.#{-escape($superuser-role)} *)';
+      $not-super: ':not(.#{-escape($superuser-role)})';
+    }
+
+    // Hidden unless a known role lets it through: an unknown one never does.
+    @each $attr in (any-role, anyrole) {
+      $not: $super;
+      @each $role in $known-roles {
+        $not: $not + ':not(body.#{-escape($role)} [#{$attr}~=#{meta.inspect(string.quote($role))}])';
+      }
+      [#{$attr}]#{$not} {
+        display: none !important;
+      }
+    }
+
+    // One rule per role: missing for all-roles, held for no-role.
+    @each $role in $known-roles {
+      $class: '.' + -escape($role);
+      $value: meta.inspect(string.quote($role));
+      body#{$not-super}:not(#{$class}) :is([all-roles~=#{$value}], [allroles~=#{$value}]),
+      body#{$not-super}#{$class} :is([no-role~=#{$value}], [norole~=#{$value}]) {
+        display: none !important;
+      }
+    }
+
+    // Hidden unless its rule passes: an unknown name never does.
+    @each $attr in (granted-to, grantedto) {
+      $not: $super;
+      @each $name, $selector in $compiled {
+        $not: $not + ':not(body#{$selector} [#{$attr}=#{meta.inspect(string.quote($name))}])';
+      }
+      [#{$attr}]#{$not} {
+        display: none !important;
+      }
+    }
+  }
+}

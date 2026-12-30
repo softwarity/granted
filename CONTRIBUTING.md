@@ -7,12 +7,13 @@ Thanks for considering a contribution to **granted**.
 | Path | What | Published as |
 |---|---|---|
 | `packages/nestjs/` | The NestJS library | [`@softwarity/nestjs-granted`](https://www.npmjs.com/package/@softwarity/nestjs-granted) on npm |
+| `packages/css/` | The Sass mixin that shows or hides elements by role | [`@softwarity/granted-css`](https://www.npmjs.com/package/@softwarity/granted-css) on npm |
 | `quarkus/` | The Quarkus extension: `runtime/` and `deployment/` are published, `integration-tests/` and `integration-tests-jwt/` are the applications the tests run against | [`io.softwarity:quarkus-granted`](https://central.sonatype.com/artifact/io.softwarity/quarkus-granted) on Maven Central |
 | `go/` | The Go module | [`github.com/softwarity/granted/go/v5`](https://pkg.go.dev/github.com/softwarity/granted/go/v5), a `go/vX.Y.Z` tag — Go has no registry |
 | `docs/` | The documentation site (Angular) | [softwarity.github.io/granted](https://softwarity.github.io/granted/) |
 | `scripts/` | Release helpers: `version-all.mjs`, `publish.sh` | — |
 
-Every package carries the same version: they implement one behaviour, and a NestJS, a Quarkus and a Go service on the same number must decide the same way.
+Every package carries the same version: they implement one behaviour, and a NestJS, a Quarkus and a Go service on the same number must decide the same way. `granted-css` follows the number but decides nothing: it only shows or hides.
 
 ## Local setup
 
@@ -23,6 +24,8 @@ npm ci
 npm test
 npm run build
 ```
+
+`granted-css` is tested in a real browser; install it once with `npx playwright install chromium`.
 
 `npm ci`, `npm test`, `npm run lint` and `npm run build` at the root run in every package of the npm workspace.
 
@@ -68,14 +71,14 @@ Releases go through the [`softwarity/release-flow`](https://github.com/softwarit
 
 1. Describe every change under `## NEXT RELEASE` in `RELEASE_NOTES.md` — one file for the whole repository.
 2. **Actions → Create Tag/Release → Run workflow**, then pick `patch` / `minor` / `major`.
-3. The workflow checks the npm token, the Maven Central token and the signing key, puts every package on the new version (`scripts/version-all.mjs`, the Quarkus poms included), then lints, tests and builds both libraries.
-4. release-flow bumps the root `package.json`, renames `## NEXT RELEASE` to the new version and commits and tags `vX.Y.Z` on the runner. It then runs `scripts/publish.sh`, which publishes the Quarkus library to Maven Central first — the registry that can refuse — then the npm package. Only if that succeeds does it push the commit and the tag, publish the GitHub Release and reopen an empty `## NEXT RELEASE`.
+3. The workflow checks the npm token, the Maven Central token and the signing key, puts every package on the new version (`scripts/version-all.mjs`, the Quarkus poms included), then lints, tests and builds the libraries.
+4. release-flow bumps the root `package.json`, renames `## NEXT RELEASE` to the new version and commits and tags `vX.Y.Z` on the runner. It then runs `scripts/publish.sh`, which publishes the Quarkus library to Maven Central first — the registry that can refuse — then the npm packages. Only if that succeeds does it push the commit and the tag, publish the GitHub Release and reopen an empty `## NEXT RELEASE`.
 
 ### Secrets
 
 The repository needs, in **Settings → Secrets and variables → Actions**:
 
-- `NPM_TOKEN` — an npmjs.com **Granular Access Token** with publish permission on `@softwarity/nestjs-granted`.
+- `NPM_TOKEN` — an npmjs.com **Granular Access Token** with publish permission on `@softwarity/nestjs-granted` and `@softwarity/granted-css`.
 - `PAT_TOKEN` — a token release-flow pushes the release commit and tag with, past the branch protection.
 - `MAVEN_CENTRAL_TOKEN` (and the variable `MAVEN_CENTRAL_USERNAME`) — the Central Portal user token, for the `io.softwarity` namespace.
 - `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE` — the key the Maven artifacts are signed with.

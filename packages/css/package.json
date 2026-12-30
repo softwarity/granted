@@ -1,0 +1,50 @@
+{
+  "name": "@softwarity/granted-css",
+  "version": "5.11.0",
+  "description": "Show or hide HTML elements by the user's roles, in pure CSS: any-role, all-roles, no-role attributes and named rules (and, or, not). A Sass mixin, for any framework or none.",
+  "keywords": [
+    "css",
+    "sass",
+    "scss",
+    "roles",
+    "rbac",
+    "visibility",
+    "permissions",
+    "html",
+    "angular"
+  ],
+  "homepage": "https://softwarity.github.io/granted/#/css",
+  "bugs": {
+    "url": "https://github.com/softwarity/granted/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/softwarity/granted.git",
+    "directory": "packages/css"
+  },
+  "license": "Apache-2.0",
+  "author": "François ACHACHE <francois.achache@gmail.com>",
+  "sass": "_index.scss",
+  "exports": {
+    ".": {
+      "sass": "./_index.scss",
+      "default": "./_index.scss"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "_index.scss",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "sass": "^2.3.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
