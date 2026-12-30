@@ -1,6 +1,6 @@
-# @softwarity/granted-css
+# @softwarity/css-granted
 
-[![npm version](https://img.shields.io/npm/v/@softwarity/granted-css.svg)](https://www.npmjs.com/package/@softwarity/granted-css)
+[![npm version](https://img.shields.io/npm/v/@softwarity/css-granted.svg)](https://www.npmjs.com/package/@softwarity/css-granted)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-yellow.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Unit tests](https://github.com/softwarity/granted/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/softwarity/granted/actions/workflows/unit-tests.yml)
 
@@ -11,20 +11,20 @@
 <button granted-to="can-publish">Publish</button>
 ```
 
-> **This protects nothing.** A hidden element is still in the page, and anyone can show it or call the URL behind it. The service must refuse: that is what [granted](https://github.com/softwarity/granted) does, for NestJS, Quarkus and Go.
+> **This protects nothing.** A hidden element is still in the page, and anyone can show it or call the URL behind it. The service must refuse: that is what [granted](https://github.com/softwarity/granted) does, for NestJS, Quarkus, Go and Rust.
 
 📚 **Documentation, with a live demo:** [softwarity.github.io/granted](https://softwarity.github.io/granted/#/css)
 
 ## Getting started
 
 ```bash
-npm install @softwarity/granted-css
+npm install @softwarity/css-granted
 ```
 
 **1. List your roles**, in your global stylesheet:
 
 ```scss
-@use '@softwarity/granted-css' as granted;
+@use '@softwarity/css-granted' as granted;
 
 @include granted.roles((ADMIN, EDITOR, FR, SUSPENDED));
 ```
@@ -125,7 +125,7 @@ Nothing keeps the two in step: change them together.
 | `$apply` | `false` emits nothing, so everything shows: for a demo build. |
 | `$rules` | The named rules, `name: rule`. |
 
-A role with special characters, or that Sass reads as something else (a colour name, a number), goes in quotes: `('stations:write', '2fa', 'red')`. In HTML and on `<body>`, write it as it is.
+A role with special characters, or that Sass reads as something else (a colour name, a number), goes in quotes: `('orders:write', '2fa', 'red')`. In HTML and on `<body>`, write it as it is.
 
 ## Good to know
 

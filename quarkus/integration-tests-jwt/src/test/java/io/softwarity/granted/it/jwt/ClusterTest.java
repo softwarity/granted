@@ -15,21 +15,21 @@ import org.junit.jupiter.api.Test;
 import io.quarkus.test.common.QuarkusTestResource;
 import io.quarkus.test.junit.QuarkusTest;
 
-/** The configuration a canopy service runs with, end to end, over HTTPS with the cluster's CAs. */
+/** The configuration a cluster service runs with, end to end, over HTTPS with the cluster's CAs. */
 @QuarkusTest
-@QuarkusTestResource(value = CanopyIdp.class, restrictToAnnotatedClass = true)
-class CanopyTest {
+@QuarkusTestResource(value = ClusterIdp.class, restrictToAnnotatedClass = true)
+class ClusterTest {
 
     static String config(String key) {
         return ConfigProvider.getConfig().getValue(key, String.class);
     }
 
     static String user(String sub, String audience, String... roles) {
-        return Keys.sign("meerkat", "RS256", "meerkat", Map.of("sub", sub, "iss", CanopyIdp.MEERKAT, "aud", audience, "roles", List.of(roles)));
+        return Keys.sign("meerkat", "RS256", "meerkat", Map.of("sub", sub, "iss", ClusterIdp.MEERKAT, "aud", audience, "roles", List.of(roles)));
     }
 
     static String serviceAccount(String sub) {
-        return Keys.sign("k8s", "RS256", "k8s", Map.of("sub", sub, "iss", CanopyIdp.KUBERNETES, "aud", "my-service"));
+        return Keys.sign("k8s", "RS256", "k8s", Map.of("sub", sub, "iss", ClusterIdp.KUBERNETES, "aud", "my-service"));
     }
 
     @Test
@@ -60,6 +60,6 @@ class CanopyTest {
         given().get("/q/health/ready").then().statusCode(200)
                 .body("checks.find { it.name == 'granted-jwks' }.status", is("UP"))
                 .body("checks.find { it.name == 'granted-jwks' }.data.'" + config("it.meerkat") + "'", is("1 keys"))
-                .body("checks.find { it.name == 'granted-jwks' }.data", not(hasKey(CanopyIdp.KUBERNETES)));
+                .body("checks.find { it.name == 'granted-jwks' }.data", not(hasKey(ClusterIdp.KUBERNETES)));
     }
 }

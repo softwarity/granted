@@ -8,7 +8,7 @@ a `403`. Handlers read the caller from the request's context —
 
 It doesn't log anyone in: something in front of your service — a gateway, an
 identity provider — has authenticated the caller and passes the identity on, as
-HTTP headers or as a signed JWT. The NestJS and Quarkus implementations of
+HTTP headers or as a signed JWT. The NestJS, Quarkus and Rust implementations of
 [granted](https://github.com/softwarity/granted) read the caller and decide the
 same way.
 
@@ -107,9 +107,9 @@ a tenant manages several territories and may only touch those, read them — fro
 the token, or from the gateway's headers — and filter by them:
 
 ```go
-mux.Handle("GET /stations", g.Require(granted.HasRole("FORECASTER"))(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+mux.Handle("GET /orders", g.Require(granted.HasRole("SALES"))(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 	territories := granted.Claims[string](r.Context(), "territories")
-	rows, err := db.Query(r.Context(), "SELECT * FROM stations WHERE territory = ANY($1)", territories)
+	rows, err := db.Query(r.Context(), "SELECT * FROM orders WHERE territory = ANY($1)", territories)
 	…
 })))
 ```

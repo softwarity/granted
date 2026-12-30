@@ -1,7 +1,7 @@
-// granted-css: show or hide elements by the roles <body> carries as classes.
+// css-granted: show or hide elements by the roles <body> carries as classes.
 // Display only: it protects nothing, the service behind must refuse.
 //
-//   @use '@softwarity/granted-css' as granted;
+//   @use '@softwarity/css-granted' as granted;
 //   @include granted.roles((ADMIN, EDITOR, FR), $rules: (
 //     can-publish: granted.any-of(ADMIN, granted.all-of(EDITOR, FR)),
 //   ));
@@ -51,7 +51,7 @@ $-authenticated: 'authenticated';
 
 @function -combine($name, $rules, $open, $separator, $close) {
   @if list.length($rules) == 0 {
-    @error 'granted-css: #{$name}() needs at least one role or rule.';
+    @error 'css-granted: #{$name}() needs at least one role or rule.';
   }
   $selector: '';
   $roles: ();
@@ -74,13 +74,13 @@ $-authenticated: 'authenticated';
   @return has-role($rule);
 }
 
-// A role as a CSS identifier: `stations:write` is the class `.stations\:write`.
+// A role as a CSS identifier: `orders:write` is the class `.orders\:write`.
 @function -escape($role) {
   @if meta.type-of($role) != 'string' {
-    @error 'granted-css: a role is a string, got #{meta.inspect($role)} (#{meta.type-of($role)}). Quote it if it reads as something else, a colour name for example.';
+    @error 'css-granted: a role is a string, got #{meta.inspect($role)} (#{meta.type-of($role)}). Quote it if it reads as something else, a colour name for example.';
   }
   @if $role == '' or string.index($role, ' ') {
-    @error 'granted-css: "#{$role}" cannot be a role: <body> carries it as a class, which is not empty and has no space.';
+    @error 'css-granted: "#{$role}" cannot be a role: <body> carries it as a class, which is not empty and has no space.';
   }
   $special: '!"#$%&\'()*+,./:;<=>?@[\\]^`{|}~';
   $escaped: '';
@@ -117,7 +117,7 @@ $-authenticated: 'authenticated';
     $rule: -rule($rule);
     @each $role in map.get($rule, granted-roles) {
       @if not list.index($known-roles, $role) and $role != $superuser-role {
-        @error 'granted-css: the rule "#{$name}" uses the role "#{$role}", missing from $known-roles.';
+        @error 'css-granted: the rule "#{$name}" uses the role "#{$role}", missing from $known-roles.';
       }
     }
     $compiled: map.set($compiled, $name, map.get($rule, granted-selector));

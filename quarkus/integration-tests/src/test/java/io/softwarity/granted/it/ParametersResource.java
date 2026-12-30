@@ -36,9 +36,9 @@ public class ParametersResource {
     }
 
     @GET
-    @Path("/stations")
-    @RolesAllowed("FORECASTER")
-    public List<String> stations(@GrantedClaim("territories") List<String> territories) {
+    @Path("/orders")
+    @RolesAllowed("SALES")
+    public List<String> orders(@GrantedClaim("territories") List<String> territories) {
         return territories;
     }
 

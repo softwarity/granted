@@ -16,21 +16,21 @@ class HeaderParametersTest {
 
     @Test
     void injectsTheCaller() {
-        given().header("username", "alice").header("roles", "ADMIN").header("tenant", "meteo-france").get("/params/me").then()
+        given().header("username", "alice").header("roles", "ADMIN").header("tenant", "acme").get("/params/me").then()
                 .statusCode(200)
                 .body("username", is("alice"))
                 .body("roles", contains("ADMIN", "MANAGER", "USER"))
                 .body("roleCount", is(3))
-                .body("tenant", is("meteo-france"));
+                .body("tenant", is("acme"));
         given().get("/params/me").then().body("username", is("anonymous")).body("roles", empty()).body("tenant", nullValue());
     }
 
     @Test
     void injectsAClaimForTheRuleItScopes() {
-        given().header("username", "alice").header("roles", "FORECASTER").header("territories", "FR, GP").get("/params/stations").then()
+        given().header("username", "alice").header("roles", "SALES").header("territories", "FR, GP").get("/params/orders").then()
                 .statusCode(200).body("$", contains("FR", "GP"));
-        given().header("username", "alice").header("roles", "FORECASTER").get("/params/stations").then().statusCode(200).body("$", empty());
-        given().header("username", "bob").header("roles", "USER").header("territories", "FR").get("/params/stations").then().statusCode(403);
+        given().header("username", "alice").header("roles", "SALES").get("/params/orders").then().statusCode(200).body("$", empty());
+        given().header("username", "bob").header("roles", "USER").header("territories", "FR").get("/params/orders").then().statusCode(403);
     }
 
     @Test
@@ -63,7 +63,7 @@ class HeaderParametersTest {
         // The resource is a singleton: nothing of a request may stay for the next one.
         for (int i = 0; i < 3; i++) {
             given().header("username", "alice").header("territories", "FR").get("/params/me").then().body("username", is("alice"));
-            given().header("username", "bob").header("territories", "GP").header("roles", "FORECASTER").get("/params/stations").then()
+            given().header("username", "bob").header("territories", "GP").header("roles", "SALES").get("/params/orders").then()
                     .body("$", contains("GP"));
             given().get("/params/me").then().body("username", is("anonymous"));
         }

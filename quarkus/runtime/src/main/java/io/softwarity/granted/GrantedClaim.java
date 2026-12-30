@@ -11,9 +11,9 @@ import java.lang.annotation.Target;
  *
  * <pre>{@code
  * @GET
- * @RolesAllowed("FORECASTER")
- * public List<Station> list(@GrantedClaim("territories") List<String> territories) {
- *     return Station.list("territory in ?1", territories);
+ * @RolesAllowed("SALES")
+ * public List<Order> list(@GrantedClaim("territories") List<String> territories) {
+ *     return Order.list("territory in ?1", territories);
  * }
  * }</pre>
  *

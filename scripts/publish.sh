@@ -14,5 +14,13 @@ if [ -f quarkus/pom.xml ]; then
   (cd quarkus && ./mvnw -B -Prelease -DskipTests deploy)
 fi
 
-npm publish --workspace @softwarity/granted-css
+# crates.io checks the manifest and builds the crate before taking it. Without a
+# token the other registries still get their release: the crate is skipped, out loud.
+if [ -n "${CARGO_REGISTRY_TOKEN:-}" ]; then
+  (cd rust && cargo publish --locked)
+else
+  echo "::warning::CARGO_REGISTRY_TOKEN is not set: the Rust crate ${RELEASE_VERSION} is NOT published on crates.io"
+fi
+
+npm publish --workspace @softwarity/css-granted
 npm publish --workspace @softwarity/nestjs-granted

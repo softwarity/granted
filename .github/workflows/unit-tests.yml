@@ -42,7 +42,7 @@ jobs:
       - run: npm ci
       # The rules are checked in a real browser: jsdom doesn't apply them.
       - run: npx playwright install --with-deps --only-shell chromium
-      - run: npm test --workspace @softwarity/granted-css
+      - run: npm test --workspace @softwarity/css-granted
 
   quarkus:
     name: Quarkus
@@ -78,3 +78,23 @@ jobs:
           cache-dependency-path: go/go.sum
       - run: go vet ./...
       - run: go test -race ./...
+
+  rust:
+    name: Rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v5
+      # 1.88 is the oldest version the crate supports: rust-version in Cargo.toml.
+      - run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup toolchain install 1.88 --profile minimal
+      - run: cargo +stable fmt --check
+      - run: cargo +stable clippy --locked --all-targets -- -D warnings
+      - run: cargo +stable clippy --locked --all-targets --no-default-features -- -D warnings
+      - run: cargo +stable test --locked
+      - run: cargo +stable test --locked --no-default-features
+      - run: cargo +1.88 check --locked

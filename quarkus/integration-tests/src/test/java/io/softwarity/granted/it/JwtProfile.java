@@ -13,6 +13,6 @@ public class JwtProfile implements QuarkusTestProfile {
                 "granted.source", "jwt",
                 "granted.jwt.username-claim", "preferred_username",
                 "granted.jwt.roles-claim", "realm_access.roles",
-                "granted.known-roles", "ADMIN,MANAGER,USER,AUDITOR,FORECASTER");
+                "granted.known-roles", "ADMIN,MANAGER,USER,AUDITOR,SALES");
     }
 }

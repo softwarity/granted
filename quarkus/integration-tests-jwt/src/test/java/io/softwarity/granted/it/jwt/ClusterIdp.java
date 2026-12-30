@@ -23,15 +23,15 @@ import com.sun.net.httpserver.HttpsServer;
 import io.quarkus.test.common.QuarkusTestResourceLifecycleManager;
 
 /**
- * A canopy service's world, over HTTPS: Meerkat's internal plane and the Kubernetes API server,
+ * A cluster service's world, over HTTPS: Meerkat's internal plane and the Kubernetes API server,
  * each with a certificate of its own CA - the two files of quarkus.tls.cluster.trust-store, as
- * TLS_CA_FILES gives them. The configuration is the one a canopy service runs with, the URLs local.
+ * TLS_CA_FILES gives them. The configuration is the one a cluster service runs with, the URLs local.
  *
  * <p>{@code /_control?jwks=503} makes Meerkat's JWK Set fail, {@code ?jwks=200} brings it back;
  * {@code /_fetches} counts the fetches of each path. Init arg {@code jwks}: Meerkat's status at
  * start; {@code cooldown}: granted.jwt.jwks-cooldown.
  */
-public class CanopyIdp implements QuarkusTestResourceLifecycleManager {
+public class ClusterIdp implements QuarkusTestResourceLifecycleManager {
 
     static final String MEERKAT = "https://meerkat.example";
     static final String KUBERNETES = "https://kubernetes.default.svc.cluster.local";
@@ -47,7 +47,7 @@ public class CanopyIdp implements QuarkusTestResourceLifecycleManager {
     @Override
     public Map<String, String> start() {
         try {
-            Path dir = Files.createTempDirectory("granted-canopy");
+            Path dir = Files.createTempDirectory("granted-cluster");
             KeyPair meerkatKey = Keys.generate("RSA");
             KeyPair k8sKey = Keys.generate("RSA");
             Keys.save(dir, "meerkat", meerkatKey);

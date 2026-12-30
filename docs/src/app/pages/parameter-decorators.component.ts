@@ -36,10 +36,10 @@ list(&#64;Tenant() tenant: string) &#123;
       manages several territories and may only touch those, read them from the token — or from the gateway's
       headers — and filter by them:
     </p>
-    <app-code lang="ts">&#64;Get('stations')
-&#64;GrantedTo(hasRole('FORECASTER'))
+    <app-code lang="ts">&#64;Get('orders')
+&#64;GrantedTo(hasRole('SALES'))
 list(&#64;GrantedClaim('territories', &#123; type: 'string', array: true &#125;) territories: string[]) &#123;
-  return this.stations.find(&#123; where: &#123; territory: In(territories) &#125; &#125;);
+  return this.orders.find(&#123; where: &#123; territory: In(territories) &#125; &#125;);
 &#125;</app-code>
     <p>
       The value comes from the same place as the rest of the identity: a claim of the <strong>verified</strong>

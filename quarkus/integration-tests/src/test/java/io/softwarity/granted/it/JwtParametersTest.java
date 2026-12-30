@@ -27,8 +27,8 @@ class JwtParametersTest {
 
     @Test
     void injectsTheCallerFromTheToken() {
-        given().auth().oauth2(token("alice", "ADMIN").claim("tenant", "meteo-france").sign()).get("/params/me").then()
-                .body("username", is("alice")).body("roles", contains("ADMIN", "MANAGER", "USER")).body("tenant", is("meteo-france"));
+        given().auth().oauth2(token("alice", "ADMIN").claim("tenant", "acme").sign()).get("/params/me").then()
+                .body("username", is("alice")).body("roles", contains("ADMIN", "MANAGER", "USER")).body("tenant", is("acme"));
     }
 
     @Test
@@ -61,11 +61,11 @@ class JwtParametersTest {
 
     @Test
     void readsEachRequestItsOwnCaller() {
-        String alice = token("alice", "FORECASTER").claim("territories", List.of("FR")).sign();
-        String bob = token("bob", "FORECASTER").claim("territories", List.of("GP", "MQ")).sign();
+        String alice = token("alice", "SALES").claim("territories", List.of("FR")).sign();
+        String bob = token("bob", "SALES").claim("territories", List.of("GP", "MQ")).sign();
         for (int i = 0; i < 3; i++) {
-            given().auth().oauth2(alice).get("/params/stations").then().body("$", contains("FR"));
-            given().auth().oauth2(bob).get("/params/stations").then().body("$", contains("GP", "MQ"));
+            given().auth().oauth2(alice).get("/params/orders").then().body("$", contains("FR"));
+            given().auth().oauth2(bob).get("/params/orders").then().body("$", contains("GP", "MQ"));
             given().auth().oauth2(bob).get("/params/me").then().body("username", is("bob"));
         }
     }

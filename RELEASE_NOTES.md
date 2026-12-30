@@ -2,6 +2,23 @@
 
 ## NEXT RELEASE
 
+### New features
+
+- **Rust: the `granted` crate, for axum.** `granted.require(or([has_role("ADMIN"), is_user(Param, "id")]))` on a route, and the `Caller` as an argument of its handler. The same behaviour as the NestJS, Quarkus and Go implementations: identity from a gateway's headers or a verified JWT (PEM key, JWK Set, several OpenID Providers, Kubernetes service accounts), role hierarchy, typed claims, readiness, and the rule of each route for the OpenAPI document. Rust 1.88, axum 0.8.
+
+### Changes
+
+- **`@softwarity/granted-css` is now `@softwarity/css-granted`**, named like `nestjs-granted`. Same mixins, same attributes: change the dependency and the `@use`. The former name gets no further version.
+
+### Documentation
+
+- The README covers what the site does: the same route in each language, the rules, where the identity comes from, and how to install each package.
+
+### Internal changes
+
+- The Rust crate verifies the signatures of RFC 7515 (HS256, RS256, ES256, ES512) and RFC 8037 (Ed25519) in its tests, and compiles and runs the examples of its README.
+- `scripts/version-all.mjs`, `scripts/publish.sh` and the workflows cover the Rust crate. It is published on crates.io when `CARGO_REGISTRY_TOKEN` is set.
+
 ---
 
 ## 5.12.0
@@ -42,7 +59,7 @@
 
 ### Internal changes
 
-- Quarkus tests: an IdP over HTTPS with a certificate of a test authority (BouncyCastle, test scope) — trusted or not, a host name that doesn't match, a provider's own TLS configuration; the readiness check (DOWN, UP, `readiness=false`, one fetch per cooldown however often it is probed); a canopy service's configuration end to end. The extension's own tests (`deployment`, `QuarkusExtensionTest`): what stops the start, the readiness check registered or left out, a parameter type `@GrantedClaim` can't fill failing the build.
+- Quarkus tests: an IdP over HTTPS with a certificate of a test authority (BouncyCastle, test scope) — trusted or not, a host name that doesn't match, a provider's own TLS configuration; the readiness check (DOWN, UP, `readiness=false`, one fetch per cooldown however often it is probed); a cluster service's configuration end to end. The extension's own tests (`deployment`, `QuarkusExtensionTest`): what stops the start, the readiness check registered or left out, a parameter type `@GrantedClaim` can't fill failing the build.
 
 ---
 

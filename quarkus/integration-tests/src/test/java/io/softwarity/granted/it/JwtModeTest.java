@@ -26,12 +26,12 @@ class JwtModeTest {
 
     @Test
     void mapsTheCallerFromTheClaims() {
-        given().auth().oauth2(token("alice", "ADMIN", "OTHER_APP").claim("tenant", "meteo-france").sign()).get("/test/whoami").then()
+        given().auth().oauth2(token("alice", "ADMIN", "OTHER_APP").claim("tenant", "acme").sign()).get("/test/whoami").then()
                 .statusCode(200)
                 .body("username", is("alice"))
                 // OTHER_APP isn't one of the known roles.
                 .body("roles", contains("ADMIN", "MANAGER", "USER"))
-                .body("tenant", is("meteo-france"));
+                .body("tenant", is("acme"));
     }
 
     @Test

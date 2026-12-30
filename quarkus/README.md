@@ -6,7 +6,7 @@ Route-level authorization for a Quarkus service behind a gateway or an identity 
 <dependency>
     <groupId>io.softwarity</groupId>
     <artifactId>quarkus-granted</artifactId>
-    <version>5.8.0</version>
+    <version>5.12.0</version>
 </dependency>
 ```
 
@@ -17,14 +17,14 @@ The rules are the ones Quarkus already has — `@RolesAllowed`, `@Authenticated`
 ## Read the caller
 
 ```java
-@Path("/stations")
-public class StationResource {
+@Path("/orders")
+public class OrderResource {
 
     @GET
-    @RolesAllowed("FORECASTER")
-    public List<Station> list(@GrantedClaim("territories") List<String> territories) {
+    @RolesAllowed("SALES")
+    public List<Order> list(@GrantedClaim("territories") List<String> territories) {
         // Roles decide which actions a caller may take; claims scope which data.
-        return Station.list("territory in ?1", territories);
+        return Order.list("territory in ?1", territories);
     }
 
     @GET
@@ -173,7 +173,7 @@ granted.known-roles=ADMIN,MANAGER,USER
 Every refusal is logged at `WARN`, with the rule as nestjs-granted names it, the caller, the roles it was judged on and its tenant:
 
 ```
-GET /stations denied: hasRole(FORECASTER) not met by 'bob' (roles: USER; tenant: acme)
+GET /orders denied: hasRole(SALES) not met by 'bob' (roles: USER; tenant: acme)
 ```
 
 The fields go to the MDC for that line (`denied.spec`, `denied.username`, `denied.roles`, `denied.tenant`, `http.request.method`, `url.path`), for a JSON log to carry as attributes. The caller gets nestjs-granted's bare `{"statusCode":403,"error":"Forbidden","message":"Forbidden resource"}`: the details tell an attacker what to forge. Where every caller is trusted, `granted.access-denied.details=true` writes the reason into the response too.

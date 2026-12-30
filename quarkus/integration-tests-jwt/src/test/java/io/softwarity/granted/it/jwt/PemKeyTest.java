@@ -34,7 +34,7 @@ class PemKeyTest {
                         "granted.jwt.public-key-file", dir.resolve("pem.pem").toString(),
                         "granted.jwt.issuer", "https://gateway.acme",
                         "granted.jwt.audience", "/^orders-/",
-                        "granted.role-hierarchy.ADMIN", "FORECASTER",
+                        "granted.role-hierarchy.ADMIN", "SALES",
                         "it.keys", dir.toString());
             } catch (Exception e) {
                 throw new IllegalStateException(e);
@@ -50,8 +50,8 @@ class PemKeyTest {
     void verifiesWithTheKeyFileUnderEs256() {
         Map<String, Object> claims = Map.of("sub", "alice", "roles", List.of("ADMIN"), "iss", "https://gateway.acme", "aud", "orders-api",
                 "territories", "FR, GP");
-        given().auth().oauth2(token("ES256", claims)).get("/caller").then().body("username", is("alice")).body("roles", contains("ADMIN", "FORECASTER"));
-        given().auth().oauth2(token("ES256", claims)).get("/caller/stations").then().statusCode(200).body("$", contains("FR", "GP"));
+        given().auth().oauth2(token("ES256", claims)).get("/caller").then().body("username", is("alice")).body("roles", contains("ADMIN", "SALES"));
+        given().auth().oauth2(token("ES256", claims)).get("/caller/orders").then().statusCode(200).body("$", contains("FR", "GP"));
     }
 
     @Test

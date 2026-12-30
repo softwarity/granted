@@ -21,9 +21,9 @@ import io.quarkus.vertx.http.runtime.CurrentVertxRequest;
  * GrantedCaller caller;
  *
  * @GET
- * @RolesAllowed("FORECASTER")
- * public List<Station> list() {
- *     return Station.list("territory in ?1", caller.claims("territories", String.class));
+ * @RolesAllowed("SALES")
+ * public List<Order> list() {
+ *     return Order.list("territory in ?1", caller.claims("territories", String.class));
  * }
  * }</pre>
  *

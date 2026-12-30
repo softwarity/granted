@@ -22,10 +22,10 @@ class HeaderModeTest {
 
     @Test
     void readsTheCallerFromTheHeaders() {
-        as("alice", "[\"ADMIN\"]").header("tenant", "meteo-france").get("/test/whoami").then().statusCode(200)
+        as("alice", "[\"ADMIN\"]").header("tenant", "acme").get("/test/whoami").then().statusCode(200)
                 .body("username", is("alice"))
                 .body("roles", contains("ADMIN", "MANAGER", "USER"))
-                .body("tenant", is("meteo-france"));
+                .body("tenant", is("acme"));
     }
 
     @Test

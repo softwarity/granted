@@ -40,6 +40,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/go.component').then((m) => m.GoComponent),
   },
   {
+    path: 'rust',
+    loadComponent: () => import('./pages/rust.component').then((m) => m.RustComponent),
+  },
+  {
     path: 'css',
     loadComponent: () => import('./pages/css.component').then((m) => m.CssComponent),
   },

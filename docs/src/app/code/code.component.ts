@@ -15,9 +15,10 @@ import 'prismjs/components/prism-json';
 import 'prismjs/components/prism-java';
 import 'prismjs/components/prism-properties';
 import 'prismjs/components/prism-go';
+import 'prismjs/components/prism-rust';
 import 'prismjs/components/prism-scss';
 
-export type CodeLang = 'ts' | 'typescript' | 'bash' | 'shell' | 'json' | 'text' | 'java' | 'properties' | 'xml' | 'go' | 'scss';
+export type CodeLang = 'ts' | 'typescript' | 'bash' | 'shell' | 'json' | 'text' | 'java' | 'properties' | 'xml' | 'go' | 'rust' | 'scss';
 
 /**
  * Renders a Prism-highlighted code block with the Catppuccin Mocha theme.

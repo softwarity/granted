@@ -34,6 +34,7 @@ export class AppComponent {
     { path: '/nestjs/reference', label: 'Options reference', icon: 'settings', child: true },
     { path: '/quarkus', label: 'Quarkus', brand: 'quarkus' },
     { path: '/go', label: 'Go', brand: 'go' },
+    { path: '/rust', label: 'Rust', brand: 'rust' },
     { path: '/css', label: 'On the page: CSS', icon: 'visibility' },
   ];
 }

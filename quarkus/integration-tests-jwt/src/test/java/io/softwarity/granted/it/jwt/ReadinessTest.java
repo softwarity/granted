@@ -13,7 +13,7 @@ import io.quarkus.test.junit.QuarkusTest;
 
 /** granted-jwks: DOWN while Meerkat's JWK Set fails, UP once it answers - never more than one fetch per cooldown. */
 @QuarkusTest
-@QuarkusTestResource(value = CanopyIdp.class, restrictToAnnotatedClass = true, initArgs = {
+@QuarkusTestResource(value = ClusterIdp.class, restrictToAnnotatedClass = true, initArgs = {
         @ResourceArg(name = "jwks", value = "503"), @ResourceArg(name = "cooldown", value = "2S") })
 class ReadinessTest {
 

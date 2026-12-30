@@ -24,9 +24,9 @@ import { CodeComponent } from '../code/code.component';
 
     <h3>Read the caller</h3>
     <app-code lang="java">&#64;GET
-&#64;RolesAllowed("FORECASTER")
-public List&lt;Station&gt; list(&#64;GrantedClaim("territories") List&lt;String&gt; territories) &#123;
-    return Station.list("territory in ?1", territories);
+&#64;RolesAllowed("SALES")
+public List&lt;Order&gt; list(&#64;GrantedClaim("territories") List&lt;String&gt; territories) &#123;
+    return Order.list("territory in ?1", territories);
 &#125;
 
 &#64;GET
@@ -174,7 +174,7 @@ granted.known-roles=ADMIN,MANAGER,USER</app-code>
 
     <h3>Why did a request get a 403?</h3>
     <p>Every refusal is logged at <code>WARN</code>, the rule spelled as nestjs-granted names it:</p>
-    <app-code lang="text">GET /stations denied: hasRole(FORECASTER) not met by 'bob' (roles: USER; tenant: acme)</app-code>
+    <app-code lang="text">GET /orders denied: hasRole(SALES) not met by 'bob' (roles: USER; tenant: acme)</app-code>
     <p>
       The caller gets the bare <code>&#123;"statusCode":403,"error":"Forbidden","message":"Forbidden resource"&#125;</code>,
       unless <code>granted.access-denied.details=true</code>. An anonymous caller on a protected route gets a

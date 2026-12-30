@@ -46,6 +46,18 @@ for (const pom of ['quarkus/pom.xml', 'quarkus/runtime/pom.xml', 'quarkus/deploy
   console.log(`${pom} → ${version}`);
 }
 
+// The Rust crate: its manifest, and its own entry in the lockfile its tests run with.
+for (const file of ['rust/Cargo.toml', 'rust/Cargo.lock'].filter((path) => existsSync(path))) {
+  const before = readFileSync(file, 'utf8');
+  const after = before.replace(/^(name = "granted"\nversion = ")[^"]+(")/m, `$1${version}$2`);
+  if (!after.includes(`name = "granted"\nversion = "${version}"`)) {
+    console.error(`${file}: no version to set`);
+    process.exit(1);
+  }
+  writeFileSync(file, after);
+  console.log(`${file} → ${version}`);
+}
+
 // The Go module's path carries its major version from v2 on (`…/go/v5`), as Go
 // requires: a major release changes it. Its imports are its own package only.
 if (existsSync('go/go.mod')) {

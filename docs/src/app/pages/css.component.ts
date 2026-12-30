@@ -40,7 +40,7 @@ import { CodeComponent } from '../code/code.component';
   template: `
     <h2>On the page: CSS</h2>
     <p>
-      <strong>&#64;softwarity/granted-css</strong> shows or hides elements by the user's roles, in pure CSS. Write
+      <strong>&#64;softwarity/css-granted</strong> shows or hides elements by the user's roles, in pure CSS. Write
       who sees an element on the element itself. No directive, no component: it works with Angular, React, Vue,
       or plain HTML.
     </p>
@@ -49,7 +49,7 @@ import { CodeComponent } from '../code/code.component';
     <div class="callout">
       <strong>This protects nothing.</strong> A hidden element is still in the page, and anyone can show it or call
       the URL behind it. The service must refuse: <a routerLink="/nestjs">NestJS</a>,
-      <a routerLink="/quarkus">Quarkus</a>, <a routerLink="/go">Go</a>.
+      <a routerLink="/quarkus">Quarkus</a>, <a routerLink="/go">Go</a>, <a routerLink="/rust">Rust</a>.
     </div>
 
     <h3>Try it</h3>
@@ -71,9 +71,9 @@ import { CodeComponent } from '../code/code.component';
     </p>
 
     <h3>Getting started</h3>
-    <app-code lang="bash">npm install &#64;softwarity/granted-css</app-code>
+    <app-code lang="bash">npm install &#64;softwarity/css-granted</app-code>
     <p><strong>1. List your roles</strong>, in your global stylesheet:</p>
-    <app-code lang="scss">&#64;use '&#64;softwarity/granted-css' as granted;
+    <app-code lang="scss">&#64;use '&#64;softwarity/css-granted' as granted;
 
 &#64;include granted.roles((ADMIN, EDITOR, FR, SUSPENDED));</app-code>
     <p>
@@ -153,7 +153,7 @@ publish() &#123;&#125;</app-code>
     </table>
     <p>
       A role with special characters, or that Sass reads as something else (a colour name, a number), goes in
-      quotes: <code>('stations:write', '2fa', 'red')</code>. In HTML and on <code>&lt;body&gt;</code>, write it as it is.
+      quotes: <code>('orders:write', '2fa', 'red')</code>. In HTML and on <code>&lt;body&gt;</code>, write it as it is.
     </p>
 
     <h3>Good to know</h3>

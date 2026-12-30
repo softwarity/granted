@@ -36,15 +36,15 @@ class DiscoveryTest {
 
     static Map<String, Object> keycloak(String username, String... roles) {
         return Map.of("sub", "id-" + username, "iss", "https://idp-a", "preferred_username", username,
-                "realm_access", Map.of("roles", List.of(roles)), "territories", List.of("FR", "GP"), "tenant", "meteo-france");
+                "realm_access", Map.of("roles", List.of(roles)), "territories", List.of("FR", "GP"), "tenant", "acme");
     }
 
     @Test
     void verifiesATokenOfTheDiscoveredProviderAndMapsItThroughThePreset() {
         given().auth().oauth2(idpA(keycloak("alice", "ADMIN"))).get("/caller").then().statusCode(200)
-                .body("username", is("alice")).body("roles", contains("ADMIN")).body("tenant", is("meteo-france"));
+                .body("username", is("alice")).body("roles", contains("ADMIN")).body("tenant", is("acme"));
         given().auth().oauth2(idpA(keycloak("alice", "ADMIN"))).get("/caller/admin").then().statusCode(200).body(is("alice"));
-        given().auth().oauth2(idpA(keycloak("bob", "FORECASTER"))).get("/caller/stations").then().statusCode(200).body("$", contains("FR", "GP"));
+        given().auth().oauth2(idpA(keycloak("bob", "SALES"))).get("/caller/orders").then().statusCode(200).body("$", contains("FR", "GP"));
     }
 
     @Test
@@ -66,7 +66,7 @@ class DiscoveryTest {
     void aServiceAccountOfTheNamespacePassesEveryRoleCheckNamedByItsSub() {
         given().auth().oauth2(kubernetes("system:serviceaccount:my-namespace:reports")).get("/caller/admin").then()
                 .statusCode(200).body(is("system:serviceaccount:my-namespace:reports"));
-        given().auth().oauth2(kubernetes("system:serviceaccount:my-namespace:reports")).get("/caller/stations").then().statusCode(200);
+        given().auth().oauth2(kubernetes("system:serviceaccount:my-namespace:reports")).get("/caller/orders").then().statusCode(200);
     }
 
     @Test
@@ -91,6 +91,6 @@ class DiscoveryTest {
     void neverReadsTheIdentityHeaders() {
         given().header("username", "mallory").header("roles", "ADMIN").get("/caller").then().body("username", is("anonymous"));
         given().auth().oauth2(idpA(keycloak("alice", "USER"))).header("username", "mallory").header("tenant", "evil").get("/caller").then()
-                .body("username", is("alice")).body("tenant", is("meteo-france")).body("roles", not(hasItem("ADMIN")));
+                .body("username", is("alice")).body("tenant", is("acme")).body("roles", not(hasItem("ADMIN")));
     }
 }

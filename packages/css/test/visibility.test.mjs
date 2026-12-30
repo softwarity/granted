@@ -10,14 +10,14 @@ import { compileString } from 'sass';
 const url = new URL('./', import.meta.url);
 const compile = (body) => compileString(`@use '../index' as granted;\n${body}`, { url: new URL('inline.scss', url), loadPaths: [fileURLToPath(url)] }).css;
 
-const ROLES = ['ADMIN', 'EDITOR', 'FR', 'stations:write', '2fa'];
-const LIST = `(ADMIN, EDITOR, FR, 'stations:write', '2fa')`;
+const ROLES = ['ADMIN', 'EDITOR', 'FR', 'orders:write', '2fa'];
+const LIST = `(ADMIN, EDITOR, FR, 'orders:write', '2fa')`;
 const RULES = `(
   editor: EDITOR,
   has-editor: granted.has-role(EDITOR),
   can-publish: granted.any-of(ADMIN, granted.all-of(EDITOR, FR)),
   not-fr: granted.none-of(FR),
-  nested: granted.all-of(granted.none-of(granted.all-of(ADMIN, FR), 'stations:write'), granted.any-of(EDITOR, '2fa')),
+  nested: granted.all-of(granted.none-of(granted.all-of(ADMIN, FR), 'orders:write'), granted.any-of(EDITOR, '2fa')),
   signed-in: granted.is-authenticated(),
   signed-in-not-fr: granted.all-of(granted.is-authenticated(), granted.none-of(FR)),
 )`;
@@ -27,12 +27,12 @@ const CASES = [
   ['any-role="ADMIN"', (r) => r.has('ADMIN')],
   ['any-role="ADMIN EDITOR"', (r) => r.has('ADMIN') || r.has('EDITOR')],
   ['anyRole="ADMIN EDITOR"', (r) => r.has('ADMIN') || r.has('EDITOR')],
-  ['any-role="stations:write 2fa"', (r) => r.has('stations:write') || r.has('2fa')],
+  ['any-role="orders:write 2fa"', (r) => r.has('orders:write') || r.has('2fa')],
   ['any-role="UNKNOWN"', () => false],
   ['any-role="UNKNOWN FR"', (r) => r.has('FR')],
   ['any-role=""', () => false],
   ['all-roles="EDITOR FR"', (r) => r.has('EDITOR') && r.has('FR')],
-  ['allRoles="EDITOR stations:write"', (r) => r.has('EDITOR') && r.has('stations:write')],
+  ['allRoles="EDITOR orders:write"', (r) => r.has('EDITOR') && r.has('orders:write')],
   ['no-role="FR 2fa"', (r) => !r.has('FR') && !r.has('2fa')],
   ['noRole="FR"', (r) => !r.has('FR')],
   // Documented: a name all-roles or no-role doesn't know is ignored.
@@ -44,7 +44,7 @@ const CASES = [
   ['granted-to="can-publish"', (r) => r.has('ADMIN') || (r.has('EDITOR') && r.has('FR'))],
   ['grantedTo="can-publish"', (r) => r.has('ADMIN') || (r.has('EDITOR') && r.has('FR'))],
   ['granted-to="not-fr"', (r) => !r.has('FR')],
-  ['granted-to="nested"', (r) => !((r.has('ADMIN') && r.has('FR')) || r.has('stations:write')) && (r.has('EDITOR') || r.has('2fa'))],
+  ['granted-to="nested"', (r) => !((r.has('ADMIN') && r.has('FR')) || r.has('orders:write')) && (r.has('EDITOR') || r.has('2fa'))],
   ['granted-to="signed-in"', (r) => r.has('authenticated')],
   ['granted-to="signed-in-not-fr"', (r) => r.has('authenticated') && !r.has('FR')],
   ['granted-to="unknown"', () => false],

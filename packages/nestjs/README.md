@@ -219,10 +219,10 @@ me(@Username() username: string, @Roles() roles: string[], @Tenant() tenant: str
 Roles decide *which* actions a caller may take; claims scope *which* data. When a tenant manages several territories and may only touch those, read them from the token — or from the gateway's headers — and filter by them:
 
 ```ts
-@Get('stations')
-@GrantedTo(hasRole('FORECASTER'))
+@Get('orders')
+@GrantedTo(hasRole('SALES'))
 list(@GrantedClaim('territories', { type: 'string', array: true }) territories: string[]) {
-  return this.stations.find({ where: { territory: In(territories) } });
+  return this.orders.find({ where: { territory: In(territories) } });
 }
 ```
 

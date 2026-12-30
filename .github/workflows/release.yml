@@ -88,7 +88,7 @@ jobs:
           node scripts/version-all.mjs "$NEXT"
           npm install --package-lock-only --ignore-scripts
 
-      # granted-css is tested in a real browser.
+      # css-granted is tested in a real browser.
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run lint
       - run: npm test
@@ -106,11 +106,18 @@ jobs:
           go vet ./...
           go test -race ./...
 
+      - name: Test the Rust crate
+        working-directory: rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          cargo +stable test --locked
+          cargo +stable publish --locked --dry-run --allow-dirty
+
       # Staged rather than committed: release-flow commits the index as it
       # finds it, so all of this lands in the release commit and the tag
       # carries it.
       - name: Stage the version, and the lockfile that records it
-        run: git add packages/*/package.json package-lock.json quarkus/pom.xml quarkus/*/pom.xml go/go.mod
+        run: git add packages/*/package.json package-lock.json quarkus/pom.xml quarkus/*/pom.xml go/go.mod rust/Cargo.toml rust/Cargo.lock
 
       - id: release
         uses: softwarity/release-flow@v1
@@ -121,6 +128,7 @@ jobs:
           MAVEN_CENTRAL_USERNAME: ${{ vars.MAVEN_CENTRAL_USERNAME }}
           MAVEN_CENTRAL_TOKEN: ${{ secrets.MAVEN_CENTRAL_TOKEN }}
           MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
 
       # Go has no registry: the tag is the publication, and a module in a
       # subdirectory is fetched under `go/vX.Y.Z`. Same commit, same number.
