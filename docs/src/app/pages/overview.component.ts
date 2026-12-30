@@ -119,7 +119,7 @@ async fn list(caller: Caller, State(store): State&lt;Store&gt;) -&gt; Json&lt;Ve
         <tr>
           <td><a routerLink="/rust">Rust</a></td>
           <td><code>granted</code> (crates.io), for axum</td>
-          <td>From the next release</td>
+          <td>Available</td>
         </tr>
       </tbody>
     </table>
