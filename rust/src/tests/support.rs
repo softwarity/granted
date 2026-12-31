@@ -1,5 +1,6 @@
+use std::cell::RefCell;
 use std::io;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, Once};
 
 use axum::body::{Body, to_bytes};
 use axum::extract::Request;
@@ -8,25 +9,29 @@ use axum::routing::any;
 use axum::{Json, Router};
 use serde_json::{Value, json};
 use tower::ServiceExt;
-use tracing::subscriber::DefaultGuard;
-use tracing_subscriber::fmt::MakeWriter;
 
 use crate::{Caller, Granted, GrantedLayer};
+
+thread_local! {
+    static LOGGED: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
+}
 
 /// What the test's thread logs, for a test to check what was - and wasn't -
 /// logged. Without timestamps: a test looking for a value that must not be there
 /// doesn't trip on the digits of the time.
-pub struct Logs {
-    text: Buffer,
-    _guard: DefaultGuard,
-}
+///
+/// One subscriber for the whole process, writing to the thread that logs, and
+/// not one per test: `tracing` remembers for everyone whether a log call
+/// interests somebody, and may ask that of the first thread to reach it. A
+/// parallel test without a subscriber would answer no, and silence that call
+/// for the test which captures it.
+pub struct Logs(());
 
-#[derive(Clone, Default)]
-struct Buffer(Arc<Mutex<Vec<u8>>>);
+struct ThisThread;
 
-impl io::Write for Buffer {
+impl io::Write for ThisThread {
     fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
-        self.0.lock().unwrap().extend_from_slice(bytes);
+        LOGGED.with_borrow_mut(|logged| logged.extend_from_slice(bytes));
         Ok(bytes.len())
     }
     fn flush(&mut self) -> io::Result<()> {
@@ -34,28 +39,26 @@ impl io::Write for Buffer {
     }
 }
 
-impl MakeWriter<'_> for Buffer {
-    type Writer = Self;
-    fn make_writer(&self) -> Self {
-        self.clone()
-    }
-}
-
 impl Logs {
     pub fn capture() -> Self {
-        let text = Buffer::default();
-        let subscriber = tracing_subscriber::fmt()
-            .with_writer(text.clone())
-            .with_ansi(false)
-            .without_time()
-            .finish();
-        let _guard = tracing::subscriber::set_default(subscriber);
-        Self { text, _guard }
+        static SUBSCRIBER: Once = Once::new();
+        SUBSCRIBER.call_once(|| {
+            tracing_subscriber::fmt()
+                .with_writer(|| ThisThread)
+                .with_ansi(false)
+                .without_time()
+                .init();
+            // Forgets the answers given before the subscriber was in place.
+            tracing_core::callsite::rebuild_interest_cache();
+        });
+        let logs = Self(());
+        logs.take();
+        logs
     }
 
     /// What was logged since the last call.
     pub fn take(&self) -> String {
-        String::from_utf8(std::mem::take(&mut *self.text.0.lock().unwrap())).unwrap()
+        String::from_utf8(LOGGED.take()).unwrap()
     }
 }
 
