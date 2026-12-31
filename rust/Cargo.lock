@@ -322,7 +322,7 @@ dependencies = [
 
 [[package]]
 name = "granted"
-version = "5.13.0"
+version = "5.13.1"
 dependencies = [
  "aws-lc-rs",
  "axum",

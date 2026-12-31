@@ -1,6 +1,6 @@
 {
   "name": "@softwarity/css-granted",
-  "version": "5.13.0",
+  "version": "5.13.1",
   "description": "Show or hide HTML elements by the user's roles, in pure CSS: any-role, all-roles, no-role attributes and named rules (and, or, not). A Sass mixin, for any framework or none.",
   "keywords": [
     "css",
