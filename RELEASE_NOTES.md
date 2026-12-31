@@ -2,6 +2,8 @@
 
 ## NEXT RELEASE
 
+Maintenance release: no change in the packages, only in the tools and the tests they are developed with.
+
 ---
 
 ## 5.13.1
