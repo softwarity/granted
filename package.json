@@ -19,5 +19,9 @@
     "lint": "npm run lint --workspaces --if-present",
     "// version:all": "puts every package of the repository on one version: they implement the same behaviour, and a NestJS and a Quarkus service on the same number must decide the same way",
     "version:all": "node scripts/version-all.mjs"
+  },
+  "overrides": {
+    "glob": "^15.0.20",
+    "minimatch": "^11.0.31"
   }
 }
