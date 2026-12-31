@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Publishes one release everywhere: run by softwarity/release-flow (its `publish`
-# input) once the release commit and tag exist on the runner, before anything is
+# Publishes one release everywhere: run by the release job of main.yml once the release commit and tag exist on the runner, before anything is
 # pushed. A failure here pushes nothing - no tag, no GitHub Release, no commit.
 #
 # Maven Central first, once quarkus/ exists: it is the registry that validates what
@@ -19,7 +18,7 @@ fi
 if [ -n "${CARGO_REGISTRY_TOKEN:-}" ]; then
   (cd rust && cargo publish --locked)
 else
-  echo "::warning::CARGO_REGISTRY_TOKEN is not set: the Rust crate ${RELEASE_VERSION} is NOT published on crates.io"
+  echo "::warning::No crates.io token: the Rust crate ${RELEASE_VERSION} is NOT published on crates.io"
 fi
 
 npm publish --workspace @softwarity/css-granted

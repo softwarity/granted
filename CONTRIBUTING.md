@@ -79,18 +79,17 @@ It is deployed to GitHub Pages by the `deploy-doc.yml` workflow, on a push to `m
 Releases go through the [`softwarity/release-flow`](https://github.com/softwarity/release-flow) action. Never bump a version or write a version heading by hand.
 
 1. Describe every change under `## NEXT RELEASE` in `RELEASE_NOTES.md` — one file for the whole repository.
-2. **Actions → Create Tag/Release → Run workflow**, then pick `patch` / `minor` / `major`.
-3. The workflow checks the npm token, the Maven Central token and the signing key, puts every package on the new version (`scripts/version-all.mjs`, the Quarkus poms and the Rust manifest included), then lints, tests and builds the libraries.
-4. release-flow bumps the root `package.json`, renames `## NEXT RELEASE` to the new version and commits and tags `vX.Y.Z` on the runner. It then runs `scripts/publish.sh`, which publishes the Quarkus library to Maven Central first — the registry that can refuse — then the Rust crate to crates.io, then the npm packages. Only if that succeeds does it push the commit and the tag, publish the GitHub Release and reopen an empty `## NEXT RELEASE`.
+2. Push to `main`. The *CI* workflow (`main.yml`) lints, tests and builds every package, then waits on the job **Release (approve to publish)**.
+3. Approve that job (**Review deployments**). An empty comment is a `patch`; write `minor` or `major` otherwise. Not approving costs nothing, and a commit whose message contains `[skip release]` offers no release.
+4. The job checks that every registry will take the release, then puts every package on the new version (`scripts/version-all.mjs`, the Quarkus poms and the Rust manifest included), bumps the root `package.json`, renames `## NEXT RELEASE` to the new version, and commits and tags `vX.Y.Z` on the runner. It then runs `scripts/publish.sh`, which publishes the Quarkus library to Maven Central first — the registry that can refuse — then the Rust crate to crates.io, then the npm packages. Only if that succeeds does it push the commit and the tags (`vX.Y.Z`, and `go/vX.Y.Z` for the Go module), and create the GitHub Release.
 
 ### Secrets
 
 The repository needs, in **Settings → Secrets and variables → Actions**:
 
-- `NPM_TOKEN` — an npmjs.com **Granular Access Token** with publish permission on `@softwarity/nestjs-granted` and `@softwarity/css-granted`.
-- `CARGO_REGISTRY_TOKEN` — a crates.io API token with the `publish-new` and `publish-update` scopes on `granted`. Without it, the release skips the crate with a warning.
-- `PAT_TOKEN` — a token release-flow pushes the release commit and tag with, past the branch protection.
 - `MAVEN_CENTRAL_TOKEN` (and the variable `MAVEN_CENTRAL_USERNAME`) — the Central Portal user token, for the `io.softwarity` namespace.
 - `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE` — the key the Maven artifacts are signed with.
 
-All of them but `CARGO_REGISTRY_TOKEN` are set at the organisation level.
+They are set at the organisation level, as is the key of the App that pushes the release commit and the tags.
+
+npm and crates.io need no secret: both trust `main.yml` in the `release` environment (**Settings → Trusted publishing** of each package on npmjs.com, **Settings → Trusted Publishing** of the crate on crates.io).

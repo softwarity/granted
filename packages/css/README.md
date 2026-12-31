@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@softwarity/css-granted.svg)](https://www.npmjs.com/package/@softwarity/css-granted)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-yellow.svg)](https://www.apache.org/licenses/LICENSE-2.0)
-[![Unit tests](https://github.com/softwarity/granted/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/softwarity/granted/actions/workflows/unit-tests.yml)
+[![CI](https://github.com/softwarity/granted/actions/workflows/main.yml/badge.svg)](https://github.com/softwarity/granted/actions/workflows/main.yml)
 
 **Show or hide elements by the user's roles, in pure CSS.** Write who sees an element on the element itself. No directive, no component: it works with Angular, React, Vue, or plain HTML.
 

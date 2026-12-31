@@ -10,8 +10,8 @@
   <a href="https://github.com/softwarity/granted/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="license">
   </a>
-  <a href="https://github.com/softwarity/granted/actions/workflows/unit-tests.yml">
-    <img src="https://github.com/softwarity/granted/actions/workflows/unit-tests.yml/badge.svg" alt="Unit tests">
+  <a href="https://github.com/softwarity/granted/actions/workflows/main.yml">
+    <img src="https://github.com/softwarity/granted/actions/workflows/main.yml/badge.svg" alt="CI">
   </a>
 </p>
 
